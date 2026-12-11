@@ -237,12 +237,13 @@ public class PlayerController : MonoBehaviour
         CheckHighScore();
         UpdateScoreUI();
 
-        int nextIndex = SceneManager.GetActiveScene().buildIndex + 1;
+        int currentIndex = SceneManager.GetActiveScene().buildIndex;
+        int nextIndex = currentIndex + 1;
         bool hasNextLevel = nextIndex < SceneManager.sceneCountInBuildSettings;
 
         if (victoryText != null)
         {
-            string title = hasNextLevel ? "Level 1 Clear!" : "All Levels Clear!";
+            string title = hasNextLevel ? "Level " + currentIndex + " Clear!" : "All Levels Clear!";
             victoryText.text = title + "\n+" + timeBonus + " Speed Bonus";
             victoryText.color = Color.yellow;
         }
@@ -300,7 +301,8 @@ public class PlayerController : MonoBehaviour
         }
         else if (hasWon)
         {
-            SceneManager.LoadScene(0);
+            // Loop back to Level 1 (Index 1) rather than MainMenu (Index 0)
+            SceneManager.LoadScene(1);
         }
         else
         {
@@ -312,6 +314,12 @@ public class PlayerController : MonoBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void LoadMainMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(0);
     }
 
     [ContextMenu("Reset High Score")]
